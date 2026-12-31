@@ -297,6 +297,63 @@
     color: #1e293b;
     font-weight: 700;
   }
+  .sms-preview-box {
+    background-color: #ffffff;
+    border: 1.5px solid #86efac;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .sms-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .sms-preview-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #166534;
+  }
+  .sms-copy-btn {
+    background-color: #166534;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sms-text {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    white-space: pre-line;
+    line-height: 1.55;
+  }
+  .sms-send-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 50px;
+    background-color: #16a34a;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+  }
+  .sms-send-btn:active {
+    background-color: #15803d;
+  }
   .reset-btn {
     width: 100%;
     height: 46px;
@@ -388,11 +445,11 @@
         </div>
       </div>
 
-      <button type="button" class="submit-btn" onclick="submitApplication()">수강신청 완료하기</button>
+      <button type="button" class="submit-btn" onclick="submitApplication()">수강신청</button>
     </div>
 
     <div id="result-area" class="result-card">
-      <div class="result-title">✅ 수강신청 내역이 확인되었습니다</div>
+      <div class="result-title">✅ 수강신청 내역 및 문자 발송</div>
       <table class="result-table">
         <tr>
           <th>수강생 이름</th>
@@ -419,6 +476,17 @@
           <td>신한카드 010-8249-5858<br>(예금주: 김준열)</td>
         </tr>
       </table>
+
+      <div class="sms-preview-box">
+        <div class="sms-preview-header">
+          <span class="sms-preview-label">📩 자동 작성된 신청 문자 내용</span>
+          <button type="button" class="sms-copy-btn" onclick="copySmsText()">문자복사</button>
+        </div>
+        <div id="smsPreviewText" class="sms-text"></div>
+      </div>
+
+      <a id="smsSendLink" href="#" class="sms-send-btn">문자 앱으로 바로 전송하기</a>
+
       <div class="notice-box" style="margin-bottom:14px;">
         ※ 입금자명은 꼭 등록하신 <strong id="resDepositor"></strong> 님 성함으로 입금해 주세요.
       </div>
@@ -444,6 +512,8 @@
   ];
 
   let selectedDate = "";
+  let currentSmsBody = "";
+  const recipientPhone = "010-8249-5858";
   const dateGrid = document.getElementById("dateGrid");
 
   weekdays.forEach((day) => {
@@ -478,25 +548,38 @@
     setTimeout(() => toast.classList.remove("show"), 2200);
   }
 
-  function copyAccount() {
-    const text = "010-8249-5858";
+  function copyToClipboard(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        showToast("계좌번호(010-8249-5858)가 복사되었습니다.");
-      }).catch(() => fallbackCopy(text));
+        showToast(successMsg);
+      }).catch(() => fallbackCopy(text, successMsg));
     } else {
-      fallbackCopy(text);
+      fallbackCopy(text, successMsg);
     }
   }
 
-  function fallbackCopy(text) {
+  function fallbackCopy(text, successMsg) {
     const temp = document.createElement("textarea");
     temp.value = text;
     document.body.appendChild(temp);
     temp.select();
     document.execCommand("copy");
     document.body.removeChild(temp);
-    showToast("계좌번호(010-8249-5858)가 복사되었습니다.");
+    showToast(successMsg);
+  }
+
+  function copyAccount() {
+    copyToClipboard("010-8249-5858", "계좌번호(010-8249-5858)가 복사되었습니다.");
+  }
+
+  function copySmsText() {
+    copyToClipboard(currentSmsBody, "신청 문자 내용이 복사되었습니다.");
+  }
+
+  function buildSmsHref(phone, body) {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const separator = isIOS ? "&" : "?";
+    return `sms:${phone}${separator}body=${encodeURIComponent(body)}`;
   }
 
   function submitApplication() {
@@ -518,14 +601,25 @@
       return;
     }
 
+    currentSmsBody = `과목명 : 굴착기기능사 실기 개인과외 (${selectedDate}, 6시간)
+이름 : ${name}
+전화번호 : ${phone}
+수강신청함.`;
+
     document.getElementById("resName").textContent = name;
     document.getElementById("resPhone").textContent = phone;
     document.getElementById("resDate").textContent = selectedDate;
     document.getElementById("resDepositor").textContent = name;
+    document.getElementById("smsPreviewText").textContent = currentSmsBody;
+
+    const smsHref = buildSmsHref(recipientPhone, currentSmsBody);
+    document.getElementById("smsSendLink").href = smsHref;
 
     document.getElementById("form-area").style.display = "none";
     document.getElementById("result-area").classList.add("show");
     window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.location.href = smsHref;
   }
 
   function resetForm() {
