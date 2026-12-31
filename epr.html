@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>굴착기기능사 실기 개인과외 수강신청</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.5;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .mobile-wrapper {
+    width: 100%;
+    max-width: 440px;
+    background-color: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 0 24px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 32px;
+  }
+  .header {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    padding: 28px 20px 24px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+  }
+  .badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 13.5px;
+    color: #fef3c7;
+    font-weight: 500;
+  }
+  .content {
+    padding: 20px;
+    flex: 1;
+  }
+  .info-banner {
+    background-color: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 22px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+  }
+  .info-row:not(:last-child) {
+    border-bottom: 1px dashed #fde68a;
+  }
+  .info-label {
+    font-size: 13.5px;
+    color: #78350f;
+    font-weight: 600;
+  }
+  .info-value {
+    font-size: 15px;
+    color: #92400e;
+    font-weight: 800;
+  }
+  .info-value.highlight {
+    font-size: 16px;
+    color: #b45309;
+  }
+  .section {
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .required-dot {
+    color: #ef4444;
+    font-weight: 800;
+  }
+  .input-group {
+    margin-bottom: 14px;
+  }
+  .input-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+  }
+  .text-input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    color: #0f172a;
+    transition: all 0.15s ease;
+  }
+  .text-input:focus {
+    outline: none;
+    border-color: #d97706;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+  }
+  .date-subtext {
+    font-size: 12.5px;
+    color: #64748b;
+    margin-bottom: 12px;
+  }
+  .date-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .date-btn {
+    border: 1.5px solid #e2e8f0;
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .date-btn:active {
+    transform: scale(0.98);
+  }
+  .date-btn.selected {
+    border-color: #d97706;
+    background-color: #fffbeb;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.15);
+  }
+  .date-main {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .date-btn.selected .date-main {
+    color: #b45309;
+  }
+  .date-sub {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .date-btn.selected .date-sub {
+    color: #d97706;
+  }
+  .account-card {
+    background-color: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .account-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 8px;
+  }
+  .account-box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .account-info-text {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    word-break: keep-all;
+  }
+  .copy-btn {
+    background-color: #1e293b;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-btn:active {
+    background-color: #0f172a;
+  }
+  .notice-box {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 13px;
+    color: #991b1b;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .submit-btn {
+    width: 100%;
+    height: 54px;
+    background-color: #d97706;
+    color: #ffffff;
+    border: none;
+    border-radius: 14px;
+    font-size: 16.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+    transition: background-color 0.15s ease;
+    margin-top: 6px;
+  }
+  .submit-btn:active {
+    background-color: #b45309;
+  }
+  .result-card {
+    display: none;
+    background-color: #f0fdf4;
+    border: 2px solid #4ade80;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 10px;
+  }
+  .result-card.show {
+    display: block;
+  }
+  .result-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #166534;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .result-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid #bbf7d0;
+  }
+  .result-table th, .result-table td {
+    padding: 11px 12px;
+    font-size: 13.5px;
+    text-align: left;
+    border-bottom: 1px solid #dcfce7;
+  }
+  .result-table th {
+    width: 34%;
+    background-color: #f7fee7;
+    color: #3f6212;
+    font-weight: 700;
+  }
+  .result-table td {
+    color: #1e293b;
+    font-weight: 700;
+  }
+  .reset-btn {
+    width: 100%;
+    height: 46px;
+    background-color: #ffffff;
+    color: #166534;
+    border: 1.5px solid #4ade80;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+<div class="mobile-wrapper">
+  <div class="header">
+    <span class="badge">영진평생교육원 1:1 집중반</span>
+    <h1>굴착기기능사 실기 개인과외<br>수강신청</h1>
+    <p>2027년 1월 평일 집중 실습 과정 안내</p>
+  </div>
+
+  <div class="content">
+    <div class="info-banner">
+      <div class="info-row">
+        <span class="info-label">수업 과정</span>
+        <span class="info-value highlight">1일 6시간 집중 개인과외</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">수강 기간</span>
+        <span class="info-value">2027.01.18 ~ 01.29 (평일)</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">수강 비용</span>
+        <span class="info-value highlight">720,000원 (72만원)</span>
+      </div>
+    </div>
+
+    <div id="form-area">
+      <div class="section">
+        <div class="section-title">1. 수강생 정보 입력 <span class="required-dot">*</span></div>
+        <div class="input-group">
+          <label class="input-label" for="studentName">수강생 성함 (입금자명과 동일하게 입력)</label>
+          <input type="text" id="studentName" class="text-input" placeholder="예: 홍길동" autocomplete="name">
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="studentPhone">연락처 (휴대폰 번호)</label>
+          <input type="tel" id="studentPhone" class="text-input" placeholder="예: 010-1234-5678" maxlength="13" autocomplete="tel">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">2. 수강 희망 날짜 선택 <span class="required-dot">*</span></div>
+        <p class="date-subtext">2027년 1월 18일 ~ 29일 중 <strong>주말(토·일)을 제외한 평일 1일</strong>을 선택하세요. (선택일 <strong>6시간 수업</strong> 진행)</p>
+        <div class="date-grid" id="dateGrid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">3. 수강료 입금 계좌 안내</div>
+        <div class="account-card">
+          <div class="account-header">영진평생교육원 지정 입금 계좌</div>
+          <div class="account-box">
+            <div class="account-info-text">신한카드 010-8249-5858<br><span style="font-size:13px; color:#475569; font-weight:600;">예금주: 김준열 / 비용: 72만원</span></div>
+            <button type="button" class="copy-btn" onclick="copyAccount()">번호복사</button>
+          </div>
+          <div class="notice-box">
+            ⚠️ <strong>필독 주의사항</strong><br>
+            입금 시 <strong>입금자명은 반드시 수강등록하신 이름</strong>으로 기재해 주세요.
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="submit-btn" onclick="submitApplication()">수강신청 완료하기</button>
+    </div>
+
+    <div id="result-area" class="result-card">
+      <div class="result-title">✅ 수강신청 내역이 확인되었습니다</div>
+      <table class="result-table">
+        <tr>
+          <th>수강생 이름</th>
+          <td id="resName"></td>
+        </tr>
+        <tr>
+          <th>전화번호</th>
+          <td id="resPhone"></td>
+        </tr>
+        <tr>
+          <th>선택 수업일</th>
+          <td id="resDate"></td>
+        </tr>
+        <tr>
+          <th>수업 시간</th>
+          <td style="color:#b45309;">총 6시간 수업 (개인과외)</td>
+        </tr>
+        <tr>
+          <th>수강 비용</th>
+          <td>72만원 (720,000원)</td>
+        </tr>
+        <tr>
+          <th>입금 계좌</th>
+          <td>신한카드 010-8249-5858<br>(예금주: 김준열)</td>
+        </tr>
+      </table>
+      <div class="notice-box" style="margin-bottom:14px;">
+        ※ 입금자명은 꼭 등록하신 <strong id="resDepositor"></strong> 님 성함으로 입금해 주세요.
+      </div>
+      <button type="button" class="reset-btn" onclick="resetForm()">날짜/정보 다시 수정하기</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  const weekdays = [
+    { value: "2027년 1월 18일 (월)", label: "1월 18일 (월)" },
+    { value: "2027년 1월 19일 (화)", label: "1월 19일 (화)" },
+    { value: "2027년 1월 20일 (수)", label: "1월 20일 (수)" },
+    { value: "2027년 1월 21일 (목)", label: "1월 21일 (목)" },
+    { value: "2027년 1월 22일 (금)", label: "1월 22일 (금)" },
+    { value: "2027년 1월 25일 (월)", label: "1월 25일 (월)" },
+    { value: "2027년 1월 26일 (화)", label: "1월 26일 (화)" },
+    { value: "2027년 1월 27일 (수)", label: "1월 27일 (수)" },
+    { value: "2027년 1월 28일 (목)", label: "1월 28일 (목)" },
+    { value: "2027년 1월 29일 (금)", label: "1월 29일 (금)" }
+  ];
+
+  let selectedDate = "";
+  const dateGrid = document.getElementById("dateGrid");
+
+  weekdays.forEach((day) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "date-btn";
+    btn.innerHTML = `<span class="date-main">${day.label}</span><span class="date-sub">6시간 수업</span>`;
+    btn.onclick = () => {
+      document.querySelectorAll(".date-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedDate = day.value;
+    };
+    dateGrid.appendChild(btn);
+  });
+
+  const phoneInput = document.getElementById("studentPhone");
+  phoneInput.addEventListener("input", (e) => {
+    let num = e.target.value.replace(/[^0-9]/g, "");
+    if (num.length <= 3) {
+      e.target.value = num;
+    } else if (num.length <= 7) {
+      e.target.value = num.slice(0, 3) + "-" + num.slice(3);
+    } else {
+      e.target.value = num.slice(0, 3) + "-" + num.slice(3, 7) + "-" + num.slice(7, 11);
+    }
+  });
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  function copyAccount() {
+    const text = "010-8249-5858";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("계좌번호(010-8249-5858)가 복사되었습니다.");
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+    showToast("계좌번호(010-8249-5858)가 복사되었습니다.");
+  }
+
+  function submitApplication() {
+    const name = document.getElementById("studentName").value.trim();
+    const phone = document.getElementById("studentPhone").value.trim();
+
+    if (!name) {
+      showToast("수강생 이름을 입력해 주세요.");
+      document.getElementById("studentName").focus();
+      return;
+    }
+    if (!phone || phone.length < 12) {
+      showToast("올바른 전화번호를 입력해 주세요.");
+      document.getElementById("studentPhone").focus();
+      return;
+    }
+    if (!selectedDate) {
+      showToast("수강 희망 날짜를 선택해 주세요.");
+      return;
+    }
+
+    document.getElementById("resName").textContent = name;
+    document.getElementById("resPhone").textContent = phone;
+    document.getElementById("resDate").textContent = selectedDate;
+    document.getElementById("resDepositor").textContent = name;
+
+    document.getElementById("form-area").style.display = "none";
+    document.getElementById("result-area").classList.add("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetForm() {
+    document.getElementById("result-area").classList.remove("show");
+    document.getElementById("form-area").style.display = "block";
+  }
+</script>
+</body>
+</html>
